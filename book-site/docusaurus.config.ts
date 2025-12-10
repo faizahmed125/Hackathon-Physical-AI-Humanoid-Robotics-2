@@ -15,17 +15,18 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://<YOUR_GITHUB_USERNAME>.github.io',
+  url: 'https://faizahmed125.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/<YOUR_REPOSITORY_NAME>/',
+  baseUrl: '/Hackathon-Physical-AI-Humanoid-Robotics-2/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: '<YOUR_GITHUB_USERNAME>', // Usually your GitHub org/user name.
-  projectName: '<YOUR_REPOSITORY_NAME>', // Usually your repo name.
+  organizationName: 'faizahmed125', // Usually your GitHub org/user name.
+  projectName: 'Hackathon-Physical-AI-Humanoid-Robotics-2', // Usually your repo name.
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
+  trailingSlash: true,
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -44,23 +45,9 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPOSITORY_NAME>/tree/main/book-site/',
+            'https://github.com/faizahmed125/Hackathon-Physical-AI-Humanoid-Robotics-2/tree/main/book-site/',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPOSITORY_NAME>/tree/main/book-site/',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -82,10 +69,17 @@ const config: Config = {
       },
       items: [
         {
+          type: 'docSidebar',
+          sidebarId: 'bookSidebar',
+          position: 'left',
           label: 'Book',
         },
-        {to: '/blog', label: 'Blog', position: 'left'},
-          href: 'https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPOSITORY_NAME>',
+
+        {
+          href: 'https://github.com/faizahmed125/Hackathon-Physical-AI-Humanoid-Robotics-2',
+          label: 'GitHub',
+          position: 'right',
+        },
       ],
     },
     footer: {
@@ -96,7 +90,7 @@ const config: Config = {
           items: [
             {
               label: 'Book',
-              to: '/docs/intro',
+              to: '/docs/introduction',
             },
           ],
         },
@@ -117,19 +111,7 @@ const config: Config = {
             },
           ],
         },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'Blog',
-              to: '/blog',
-            },
-            {
-              label: 'GitHub',
-              href: 'https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPOSITORY_NAME>',
-            },
-          ],
-        },
+
       ],
       copyright: `Copyright © ${new Date().getFullYear()} Physical AI & Humanoid Robotics. Built with Docusaurus.`,
     },

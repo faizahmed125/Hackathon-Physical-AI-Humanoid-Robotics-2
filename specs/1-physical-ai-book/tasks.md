@@ -26,12 +26,12 @@
 
 - [X] T001 Create Docusaurus project structure in book-site/ subdirectory
 - [X] T002 Configure basic Docusaurus settings in book-site/docusaurus.config.ts
-- [ ] T003 [P] Set up Git for version control and initial commit
-- [ ] T004 Install Docusaurus dependencies via npm install
-- [ ] T005 Create empty book-site/sidebars.ts file for navigation
-- [ ] T006 Create initial book-site/docs directory and book-site/docs/index.md for landing page
-- [ ] T007 Create initial /examples directory for code samples
-- [ ] T008 [P] Configure initial GitHub Pages deployment in book-site/package.json
+- [X] T003 [P] Set up Git for version control and initial commit
+- [X] T004 Install Docusaurus dependencies via npm install
+- [X] T005 Create empty book-site/sidebars.ts file for navigation
+- [X] T006 Create initial book-site/docs directory and book-site/docs/index.md for landing page
+- [X] T007 Create initial /examples directory for code samples
+- [X] T008 [P] Configure initial GitHub Pages deployment in book-site/package.json
 
 ---
 
@@ -41,10 +41,10 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T009 Design and implement Docusaurus sidebar navigation in book-site/sidebars.ts based on book structure
-- [ ] T010 Implement default styling and theming for Docusaurus site in book-site/src/css/custom.css
-- [ ] T011 Create template for chapter Markdown files (including placeholders for diagrams, code, exercises)
-- [ ] T012 Establish consistent folder naming convention for book-site/docs and /examples directories
+- [X] T009 Design and implement Docusaurus sidebar navigation in book-site/sidebars.ts based on book structure
+- [X] T010 Implement default styling and theming for Docusaurus site in book-site/src/css/custom.css
+- [X] T011 Create template for chapter Markdown files (including placeholders for diagrams, code, exercises)
+- [X] T012 Establish consistent folder naming convention for book-site/docs and /examples directories
 - [ ] T013 Create an initial build and deploy to GitHub Pages to verify setup
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel

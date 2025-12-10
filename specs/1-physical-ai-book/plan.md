@@ -11,7 +11,7 @@ This project will create a comprehensive, Spec-Driven technical book on Physical
 
 ## Technical Context
 
-**Language/Version**: Python 3.10+ (for ROS 2 Humble/Iron), Node.js LTS (for Docusaurus)
+**Language/Version**: Python 3.10+ (for ROS 2 Humble), Node.js LTS (for Docusaurus)
 **Primary Dependencies**: Docusaurus, ROS 2, Gazebo, NVIDIA Isaac Sim, Whisper, LLMs
 **Storage**: N/A (Content is stored in Markdown files in a Git repository)
 **Testing**: Manual validation of all code examples, `npm run deploy` for site deployment

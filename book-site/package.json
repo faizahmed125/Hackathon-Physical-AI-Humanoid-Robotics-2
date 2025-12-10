@@ -2,6 +2,7 @@
   "name": "book-site",
   "version": "0.0.0",
   "private": true,
+  "homepage": "https://<YOUR_GITHUB_USERNAME>.github.io/<YOUR_REPOSITORY_NAME>/",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
