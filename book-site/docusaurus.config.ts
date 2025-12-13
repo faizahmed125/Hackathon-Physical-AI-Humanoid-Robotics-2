@@ -90,7 +90,7 @@ const config: Config = {
           items: [
             {
               label: 'Book',
-              to: '/docs/introduction',
+              to: '/docs/introduction', // Points to index.md with id: introduction
             },
           ],
         },
