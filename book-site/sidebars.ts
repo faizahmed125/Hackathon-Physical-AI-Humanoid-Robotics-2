@@ -23,8 +23,10 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Module 1: ROS 2 Nervous System',
       items: [
-        'tutorial-intro-basics', // book-site/docs/01-introduction.md
-        // Other ROS 2 chapters will go here
+        'module-ros2-basics/create-a-document',
+        'module-ros2-basics/create-a-page',
+        'module-ros2-basics/markdown-features',
+        'module-ros2-basics/congratulations',
       ],
     },
     // Other modules and capstone will follow

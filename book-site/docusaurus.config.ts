@@ -26,7 +26,7 @@ const config: Config = {
   projectName: 'Hackathon-Physical-AI-Humanoid-Robotics-2', // Usually your repo name.
 
   onBrokenLinks: 'warn',
-  trailingSlash: true,
+  trailingSlash: false,
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -53,6 +53,22 @@ const config: Config = {
         },
       } satisfies Preset.Options,
     ],
+  ],
+
+  // Add scripts to include the RAG Chatbot on all pages
+  scripts: [
+    {
+      src: '/rag-chatbot/api_client.js',
+      async: false, // Load first
+    },
+    {
+      src: '/rag-chatbot/chat_widget.js',
+      async: false, // Load second
+    },
+    {
+      src: '/rag-chatbot/init_widget.js',
+      async: true, // Load last to initialize
+    },
   ],
 
   themeConfig: {

@@ -1,71 +1,55 @@
-<!--
-    Sync Impact Report:
-    - Version change: 0.0.0 -> 1.0.0
-    - List of modified principles:
-        - [PRINCIPLE_1_NAME] -> Accuracy
-        - [PRINCIPLE_2_NAME] -> Clarity
-        - [PRINCIPLE_3_NAME] -> Consistency
-        - [PRINCIPLE_4_NAME] -> Practicality
-        - [PRINCIPLE_5_NAME] -> Transparency
-    - Added sections:
-        - Key Standards and Documentation Rules
-        - Constraints and Success Criteria
-    - Removed sections: None
-    - Templates requiring updates:
-        - .specify/templates/plan-template.md (PENDING)
-        - .specify/templates/spec-template.md (PENDING)
-        - .specify/templates/tasks-template.md (PENDING)
-    - Follow-up TODOs: None
--->
-# AI/Spec-Driven Technical Book on Building and Deploying a Docusaurus Website Using GitHub Pages Constitution
+# [PROJECT_NAME] Constitution
+<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
 
 ## Core Principles
 
-### Accuracy
-All technical steps must be correct, verifiable, and reproducible.
+### [PRINCIPLE_1_NAME]
+<!-- Example: I. Library-First -->
+[PRINCIPLE_1_DESCRIPTION]
+<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
 
-### Clarity
-Content must be accessible to developers with beginner-to-intermediate web development skills.
+### [PRINCIPLE_2_NAME]
+<!-- Example: II. CLI Interface -->
+[PRINCIPLE_2_DESCRIPTION]
+<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
 
-### Consistency
-Style, formatting, and terminology must remain uniform across the entire book.
+### [PRINCIPLE_3_NAME]
+<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
+[PRINCIPLE_3_DESCRIPTION]
+<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
 
-### Practicality
-Each chapter must include actionable steps, code examples, and real project structures.
+### [PRINCIPLE_4_NAME]
+<!-- Example: IV. Integration Testing -->
+[PRINCIPLE_4_DESCRIPTION]
+<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
 
-### Transparency
-All tools (Spec-Kit Plus, Claude Code, Docusaurus, GitHub Pages) must be clearly explained.
+### [PRINCIPLE_5_NAME]
+<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
+[PRINCIPLE_5_DESCRIPTION]
+<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
 
-## Key Standards and Documentation Rules
+### [PRINCIPLE_6_NAME]
 
-- All procedures must be validated on a functional Docusaurus project.
-- Code examples must be tested and executable.
-- Screenshots, if referenced, must be easy to reproduce using the project workflow.
-- Writing tone: instructional, concise, developer-friendly.
-- Structure should follow a logical learning path: environment setup -> project creation -> configuration -> content creation -> deployment -> optimization.
-- Follow markdown-first workflow optimized for Docusaurus.
-- Ensure compatibility with GitHub Pages deployment pipeline.
-- Use consistent headings, file names, and descriptions across chapters.
-- Provide commit messages or commands where relevant.
 
-## Constraints and Success Criteria
+[PRINCIPLE__DESCRIPTION]
 
-- Final book length: 20,000–40,000 words.
-- Minimum 10 chapters + 1 appendix.
-- All commands and code must be validated for Node.js LTS.
-- All screenshots or references must be reproducible within the book’s example repository.
-- Output format: Docusaurus-ready markdown files organized by chapters.
+## [SECTION_2_NAME]
+<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+
+[SECTION_2_CONTENT]
+<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+
+## [SECTION_3_NAME]
+<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+
+[SECTION_3_CONTENT]
+<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
 
 ## Governance
+<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-This constitution governs the creation of the book. All content, tools, and processes must adhere to these principles. Amendments to this constitution require documentation, review, and approval.
+[GOVERNANCE_RULES]
+<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
 
-**Success Criteria:**
-- A fully functional Docusaurus site deployable to GitHub Pages.
-- Book content successfully generated and placed in `/docs` folder.
-- All tutorials and code examples validated by a working demo repository.
-- Comprehensive coverage: from setup to deployment, including troubleshooting.
-- Book builds locally via `npm run start` and deploys via `npm run deploy` with zero errors.
-- Documentation passes internal quality assurance: clarity, correctness, reproducibility.
-
-**Version**: 1.0.0 | **Ratified**: 2025-12-10 | **Last Amended**: 2025-12-10
+**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
+<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
