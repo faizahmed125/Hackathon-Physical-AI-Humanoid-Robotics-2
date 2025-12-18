@@ -1,0 +1,201 @@
+# API Contract: RAG Chatbot Service
+
+**Service**: Embedded RAG Chatbot for Technical Books
+**Version**: 1.0
+**Date**: 2025-12-16
+
+## Base URL
+```
+https://your-domain.com/api/v1
+```
+
+## Authentication
+All endpoints require API key authentication via header:
+```
+Authorization: Bearer {your-api-key}
+```
+
+## Endpoints
+
+### Health Check
+```
+GET /
+```
+
+#### Description
+Check if the service is running and healthy.
+
+#### Request
+No parameters required.
+
+#### Response
+```json
+{
+  "message": "RAG Chatbot API is running!"
+}
+```
+
+#### HTTP Status Codes
+- `200` - Service is healthy
+- `503` - Service unavailable
+
+---
+
+### Health Status
+```
+GET /health
+```
+
+#### Description
+Get detailed health status of the service.
+
+#### Request
+No parameters required.
+
+#### Response
+```json
+{
+  "status": "healthy",
+  "timestamp": "2025-12-16T10:00:00Z",
+  "dependencies": {
+    "openai": "connected",
+    "qdrant": "connected",
+    "neon": "connected"
+  }
+}
+```
+
+#### HTTP Status Codes
+- `200` - Health status retrieved successfully
+- `503` - One or more dependencies are unavailable
+
+---
+
+### Index Book
+```
+POST /index
+```
+
+#### Description
+Upload and index a book for RAG queries.
+
+#### Request
+```
+Content-Type: multipart/form-data
+```
+
+Form parameters:
+- `file`: File (required) - The book file to be indexed (PDF, DOCX, etc.)
+- `title`: String (required) - Title of the book
+- `author`: String (required) - Author of the book
+- `metadata`: JSON (optional) - Additional metadata about the book
+
+#### Response
+```json
+{
+  "id": "uuid-string",
+  "title": "Book Title",
+  "author": "Author Name",
+  "status": "indexing",
+  "chunk_count": 0,
+  "created_at": "2025-12-16T10:00:00Z"
+}
+```
+
+#### HTTP Status Codes
+- `201` - Book indexing started successfully
+- `400` - Invalid request parameters
+- `401` - Unauthorized
+- `413` - File too large
+- `500` - Internal server error
+
+---
+
+### Query Book Content
+```
+POST /query
+```
+
+#### Description
+Ask a question about the book content using RAG or selection-only mode.
+
+#### Request
+```json
+{
+  "query": "Your question about the book",
+  "book_id": "uuid-string",
+  "selected_text": "Optional selected text for selection-only mode",
+  "max_results": 5,
+  "temperature": 0.7
+}
+```
+
+Parameters:
+- `query`: String (required) - The question to ask about the book
+- `book_id`: UUID (required) - ID of the book to query
+- `selected_text`: String (optional) - If provided, answer only from this text
+- `max_results`: Integer (optional, default: 5) - Maximum number of content chunks to retrieve
+- `temperature`: Float (optional, default: 0.7) - LLM temperature parameter
+
+#### Response
+```json
+{
+  "response": "The answer to your question based on the book content",
+  "sources": [
+    {
+      "id": "content-chunk-uuid",
+      "text": "The relevant text from the book",
+      "page_number": 42,
+      "section_title": "Chapter Title",
+      "similarity_score": 0.85
+    }
+  ],
+  "mode": "rag|selection_only",
+  "query_id": "uuid-string"
+}
+```
+
+#### HTTP Status Codes
+- `200` - Query processed successfully
+- `400` - Invalid request parameters
+- `401` - Unauthorized
+- `404` - Book not found
+- `422` - Query cannot be answered from book content
+- `429` - Rate limit exceeded
+- `500` - Internal server error
+
+---
+
+## Error Response Format
+
+All error responses follow this format:
+
+```json
+{
+  "error": {
+    "type": "error_type",
+    "message": "Human-readable error message",
+    "details": "Additional error details if available"
+  }
+}
+```
+
+## Common Error Types
+
+- `AUTHENTICATION_ERROR` - Invalid or missing authentication
+- `VALIDATION_ERROR` - Request parameters failed validation
+- `CONTENT_NOT_FOUND` - Query cannot be answered from book content
+- `RATE_LIMIT_EXCEEDED` - Request rate limit exceeded
+- `SERVICE_UNAVAILABLE` - External service (OpenAI, Qdrant) unavailable
+- `INTERNAL_ERROR` - Unhandled internal error
+
+## Rate Limiting
+
+All authenticated endpoints are rate-limited to 60 requests per minute per IP address.
+
+## Data Types
+
+- `UUID`: String in UUID format (e.g., "123e4567-e89b-12d3-a456-426614174000")
+- `DateTime`: ISO 8601 formatted timestamp string (e.g., "2025-12-16T10:00:00Z")
+- `Float`: Number with decimal precision
+- `Integer`: Whole number

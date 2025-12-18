@@ -22,7 +22,7 @@ function HomepageHeader() {
           <Link
             className="button button--secondary button--lg"
             to="/docs/introduction">
-            Start Learning Physical AI - 5min ⏱️
+            Explore the Future
           </Link>
         </div>
       </div>

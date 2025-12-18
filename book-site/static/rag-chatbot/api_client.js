@@ -1,7 +1,7 @@
 // API Client for RAG Chatbot
 
 class RAGApiClient {
-    constructor(apiUrl = 'http://localhost:8000') {
+    constructor(apiUrl = 'http://localhost:8001') {
         this.apiUrl = apiUrl;
     }
 

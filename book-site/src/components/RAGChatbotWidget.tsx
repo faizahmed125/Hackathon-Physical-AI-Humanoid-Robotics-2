@@ -14,6 +14,14 @@ const RAGChatbotWidget = () => {
       chatWidgetScript.src = '/rag-chatbot/chat_widget.js';
       chatWidgetScript.async = false;
       document.head.appendChild(chatWidgetScript);
+
+      chatWidgetScript.onload = () => {
+        // Load the init widget script after chat widget is loaded
+        const initScript = document.createElement('script');
+        initScript.src = '/rag-chatbot/init_widget.js';
+        initScript.async = false;
+        document.head.appendChild(initScript);
+      };
     };
 
     // Add styles for the chat widget

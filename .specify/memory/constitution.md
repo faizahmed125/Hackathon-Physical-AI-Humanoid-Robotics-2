@@ -1,55 +1,55 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.1.0
+- Modified principles: None (new constitution)
+- Added sections: All principles and sections for RAG Chatbot project
+- Removed sections: None
+- Templates requiring updates: N/A (new constitution)
+- Follow-up TODOs: None
+-->
+# Physical AI & Humanoid Robotics RAG Chatbot Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Strict Content Grounding
+The RAG chatbot MUST answer ONLY from provided book context or selected text. Never use external knowledge, guess, or infer missing information. When information is not available in the provided context, clearly refuse to answer. This ensures accuracy and prevents hallucinations in technical content.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Citation Requirement
+Every response from the chatbot MUST include a proper citation. No citation means no answer is provided. This ensures transparency and allows users to verify information sources within the book content.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Selection-Only Mode Priority
+When users provide selected text, the chatbot MUST prioritize answering from that specific text over general RAG retrieval. This mode takes precedence over default RAG behavior to ensure precise, context-bound responses.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Technical Accuracy Over Helpfulness
+Accuracy is more important than helpfulness. The chatbot is a retrieval-grounded book assistant, not a general assistant. It must prioritize correctness of information over being perceived as helpful when the required information is not available.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Embodied Intelligence Focus
+All content and responses must maintain focus on Physical AI & Humanoid Robotics - embodied intelligence in the physical world. Technical discussions should center on real-world implementation, sensorimotor integration, and physical interaction challenges.
 
-### [PRINCIPLE_6_NAME]
+### Docusaurus Integration
+The RAG chatbot must be seamlessly integrated into the Docusaurus-based book platform. The user experience should be smooth with floating widget interface, proper styling, and responsive design across all book pages.
 
+## Technical Requirements
 
-[PRINCIPLE__DESCRIPTION]
+### API Architecture
+Backend must use FastAPI with proper endpoints for book indexing, query processing, and health checks. Vector database integration with Qdrant for efficient similarity search. OpenAI API integration for embedding generation and LLM responses.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Security & Rate Limiting
+Implement proper authentication, rate limiting (60 requests per minute per IP), input sanitization, and comprehensive logging. All API endpoints must be secured appropriately with rate limiting to prevent abuse.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Frontend Integration
+JavaScript widget must be embedded in all book pages with proper initialization sequence. Text selection capture functionality must work across all content. Widget must be responsive and accessible.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Test-Driven Development
+All features must follow TDD approach: write tests first, ensure they fail, then implement functionality. Unit tests for all core services, integration tests for API endpoints, and end-to-end tests for complete RAG functionality.
+
+### Code Quality Standards
+All code must follow clean architecture principles with clear separation of concerns. Services, models, and API layers must be properly separated. Proper error handling and logging throughout the application.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+The RAG chatbot must strictly adhere to content grounding rules. Any deviation from answering only from book content or selected text is a violation of this constitution. All responses must include proper citations. The chatbot is not a general assistant but a retrieval-grounded book assistant focused on Physical AI & Humanoid Robotics content.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2025-12-16 | **Last Amended**: 2025-12-16

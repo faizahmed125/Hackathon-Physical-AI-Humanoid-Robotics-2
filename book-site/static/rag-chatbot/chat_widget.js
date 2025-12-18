@@ -3,47 +3,113 @@
 // Note: In a real implementation, you'd use ES6 imports or script tags to include api_client.js
 
 class RAGChatbot {
-    constructor(apiUrl = 'http://localhost:8000') {
+    constructor(apiUrl = 'http://localhost:8001') {
         this.isOpen = false;
         this.selectedText = '';
         this.apiClient = new RAGApiClient(apiUrl);
 
-        this.initializeElements();
-        this.bindEvents();
+        // Wait for DOM to be ready before initializing
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                this.initializeElements();
+                this.bindEvents();
+            });
+        } else {
+            this.initializeElements();
+            this.bindEvents();
+        }
     }
 
     initializeElements() {
-        this.toggleButton = document.getElementById('rag-chatbot-toggle');
-        this.chatContainer = document.getElementById('rag-chatbot');
-        this.closeButton = document.getElementById('rag-chatbot-close');
-        this.messagesContainer = document.getElementById('rag-chatbot-messages');
-        this.textarea = document.getElementById('rag-chatbot-textarea');
-        this.sendButton = document.getElementById('rag-chatbot-send');
+        // Use a more robust element selection with retry logic
+        this.waitForElements(() => {
+            this.toggleButton = document.getElementById('rag-chatbot-toggle');
+            this.chatContainer = document.getElementById('rag-chatbot');
+            this.closeButton = document.getElementById('rag-chatbot-close');
+            this.messagesContainer = document.getElementById('rag-chatbot-messages');
+            this.textarea = document.getElementById('rag-chatbot-textarea');
+            this.sendButton = document.getElementById('rag-chatbot-send');
+
+            if (!this.toggleButton) {
+                console.error('RAG Chatbot toggle button not found');
+                return;
+            }
+
+            // Ensure the button is visible initially
+            this.toggleButton.style.display = 'flex';
+            if (this.chatContainer) {
+                this.chatContainer.style.display = 'none';
+            }
+        });
+    }
+
+    waitForElements(callback, maxRetries = 20, interval = 100) {
+        let retries = 0;
+        const checkElements = () => {
+            if (document.getElementById('rag-chatbot-toggle') && document.getElementById('rag-chatbot')) {
+                callback();
+            } else if (retries < maxRetries) {
+                retries++;
+                setTimeout(checkElements, interval);
+            } else {
+                console.error('RAG Chatbot elements not found after maximum retries');
+            }
+        };
+        checkElements();
     }
 
     bindEvents() {
-        // Toggle chatbot visibility
-        this.toggleButton.addEventListener('click', () => {
-            this.toggleChatbot();
-        });
-
-        // Close chatbot
-        this.closeButton.addEventListener('click', () => {
-            this.closeChatbot();
-        });
-
-        // Send message on button click
-        this.sendButton.addEventListener('click', () => {
-            this.sendMessage();
-        });
-
-        // Send message on Enter (without Shift)
-        this.textarea.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
+        // Use event delegation for better reliability
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'rag-chatbot-toggle' || e.target.closest('#rag-chatbot-toggle')) {
                 e.preventDefault();
+                e.stopPropagation();
+                this.toggleChatbot();
+            } else if (e.target.id === 'rag-chatbot-close' || e.target.closest('#rag-chatbot-close')) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.closeChatbot();
+            } else if (e.target.id === 'rag-chatbot-send' || e.target.closest('#rag-chatbot-send')) {
+                e.preventDefault();
+                e.stopPropagation();
                 this.sendMessage();
             }
         });
+
+        // Also bind directly as a fallback
+        if (this.toggleButton) {
+            this.toggleButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.toggleChatbot();
+            });
+        }
+
+        if (this.closeButton) {
+            this.closeButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.closeChatbot();
+            });
+        }
+
+        if (this.sendButton) {
+            this.sendButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.sendMessage();
+            });
+        }
+
+        // Send message on Enter (without Shift)
+        if (this.textarea) {
+            this.textarea.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    this.sendMessage();
+                }
+            });
+        }
 
         // Enable text selection capture
         this.enableTextSelectionCapture();
@@ -58,19 +124,34 @@ class RAGChatbot {
     }
 
     openChatbot() {
-        this.chatContainer.style.display = 'flex';
-        this.toggleButton.style.display = 'none';
+        if (this.chatContainer) {
+            this.chatContainer.style.display = 'flex';
+        }
+        if (this.toggleButton) {
+            this.toggleButton.style.display = 'none';
+        }
         this.isOpen = true;
-        this.textarea.focus();
+        if (this.textarea) {
+            this.textarea.focus();
+        }
     }
 
     closeChatbot() {
-        this.chatContainer.style.display = 'none';
-        this.toggleButton.style.display = 'flex';
+        if (this.chatContainer) {
+            this.chatContainer.style.display = 'none';
+        }
+        if (this.toggleButton) {
+            this.toggleButton.style.display = 'flex';
+        }
         this.isOpen = false;
     }
 
     async sendMessage() {
+        if (!this.textarea) {
+            console.error('Textarea not found');
+            return;
+        }
+
         const message = this.textarea.value.trim();
         if (!message) return;
 
@@ -100,11 +181,16 @@ class RAGChatbot {
     }
 
     addMessage(text, sender, citation = null) {
+        if (!this.messagesContainer) {
+            console.error('Messages container not found');
+            return null;
+        }
+
         const messageDiv = document.createElement('div');
         messageDiv.classList.add('message');
         messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
 
-        messageDiv.innerHTML = text;
+        messageDiv.textContent = text; // Use textContent to prevent XSS
 
         if (citation) {
             const citationDiv = document.createElement('div');
@@ -119,6 +205,11 @@ class RAGChatbot {
     }
 
     addLoadingMessage() {
+        if (!this.messagesContainer) {
+            console.error('Messages container not found');
+            return null;
+        }
+
         const messageDiv = document.createElement('div');
         messageDiv.classList.add('message', 'bot-message');
         messageDiv.innerHTML = '<div class="loading"></div> Thinking...';
@@ -129,13 +220,15 @@ class RAGChatbot {
     }
 
     removeMessage(messageElement) {
-        if (messageElement && messageElement.parentNode === this.messagesContainer) {
+        if (messageElement && this.messagesContainer && messageElement.parentNode === this.messagesContainer) {
             this.messagesContainer.removeChild(messageElement);
         }
     }
 
     scrollToBottom() {
-        this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+        if (this.messagesContainer) {
+            this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+        }
     }
 
     enableTextSelectionCapture() {
@@ -164,6 +257,7 @@ class RAGChatbot {
         indicator.style.borderRadius = '4px';
         indicator.style.zIndex = '99999';
         indicator.style.fontSize = '14px';
+        indicator.style.fontFamily = 'Arial, sans-serif';
 
         document.body.appendChild(indicator);
 

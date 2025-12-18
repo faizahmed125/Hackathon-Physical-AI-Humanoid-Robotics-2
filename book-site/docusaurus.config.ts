@@ -55,21 +55,6 @@ const config: Config = {
     ],
   ],
 
-  // Add scripts to include the RAG Chatbot on all pages
-  scripts: [
-    {
-      src: '/rag-chatbot/api_client.js',
-      async: false, // Load first
-    },
-    {
-      src: '/rag-chatbot/chat_widget.js',
-      async: false, // Load second
-    },
-    {
-      src: '/rag-chatbot/init_widget.js',
-      async: true, // Load last to initialize
-    },
-  ],
 
   themeConfig: {
     // Replace with your project's social card

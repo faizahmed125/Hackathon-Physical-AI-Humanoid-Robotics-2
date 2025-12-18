@@ -1,11 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "yes",
+      "Yes",
       "Bash(cmd /c \"dir specs\\2-rag-chatbot\")",
       "SlashCommand(/sp.analyze)",
       "Bash(dir \"book-site\\src\" /s)",
-      "Bash(npx docusaurus start --port 3002)"
+      "Bash(npx docusaurus start --port 3002)",
+      "Bash(npx docusaurus serve --port 5000)",
+      "Bash(npx docusaurus serve --port 5001)"
     ]
   }
 }
